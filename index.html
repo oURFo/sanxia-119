@@ -124,8 +124,30 @@ html,body{width:100%;height:100%;overflow:hidden}
 @media(orientation:landscape) and (max-height:530px) and (min-width:650px){#levelsPage{padding-block:10px}#levelsPage header{margin-bottom:10px}#levelsPage header .accent{display:none}#levelsPage h1{font-size:21px}#levelsPage header>div{display:flex;align-items:center;gap:18px}.levelTile canvas{height:16dvh;object-fit:contain;background:#102d38}.levelTile strong,.levelTile div{padding:5px 7px}.levelTile strong{font-size:14px}}
 #changeLevel{width:100%}#recordText{margin-top:9px;color:#8eedcc}
 
+#home .options{display:flex;width:clamp(220px,23vw,330px);gap:9px}
+#home .options button{flex:1;padding:9px 2px;margin:0;text-align:center;font-size:15px;letter-spacing:1px}
+@media(orientation:portrait){.touch #home .options{width:100%}}
+#levelsPage nav{display:flex;gap:6px}#levelsPage nav button{padding:9px;font-size:14px;min-height:44px}
+#settings{background:#102431;color:white;border:1px solid #ffffff38;border-radius:18px;padding:22px;width:min(400px,92vw);max-height:92dvh}
+#settings::backdrop{background:#040f1cbe;backdrop-filter:blur(5px)}
+#settings h2{margin:0 0 12px}
+#settings label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid #ffffff26;cursor:pointer}
+#settings small{display:block;margin-top:4px;color:#b1cbd4;font-size:14px}
+#settings input{appearance:none;flex:none;width:46px;height:26px;background:#405866;border-radius:20px;cursor:pointer;margin:0;padding:4px}
+#settings input:checked{background:#088269}
+#settings input:before{content:'';display:block;width:18px;height:18px;background:white;border-radius:50%}
+#settings input:checked:before{transform:translateX(20px)}
+#settings button{width:100%;background:#d6432d}
+.touch #touchPanel #tools button,.touch #touchPanel #alerts button{position:relative;min-width:0;min-height:0;width:40px;height:32px;font-size:13px;border-radius:9px;background-color:#102331b0}
+.touch #touchPanel #alerts button{width:46px;height:36px}
+.touch #touchPanel :is(#alerts,#tools) button:is(.active,:active){background:#cb402cde}
+.touch #touchPanel :is(#alerts,#tools) button:after{content:'';position:absolute;inset:-7px -3px}
 </style>
-<main id="levelsPage" hidden><section><header><div><span class="accent">SANXIA　 /　119</span><h1>選擇關卡</h1><div id="progress"></div></div><button id="toHome">返回主頁</button></header><div id="stages"></div></section></main><div id="home"><section><div class="smallcap">SANXIA　/　EMS</div><h1>三峽出勤<em>119</em></h1><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></section><aside>新北・三峽　｜　救護駕駛模擬</aside>
+<dialog id="settings" aria-labelledby="prefTitle"><h2 id="prefTitle">遊戲設定</h2>
+<label><span>預設第一人稱視角<small>關閉後以第三人稱出勤，途中可切換。</small></span><input role="switch" type="checkbox" id="firstPref" checked></label>
+<label><span>嚴格碰撞判定<small>開啟後，第一次碰撞就會出勤失敗，成績不列入最快紀錄。</small></span><input role="switch" type="checkbox" id="strictPref"></label>
+<form method="dialog"><button>完成</button></form></dialog>
+<main id="levelsPage" hidden><section><header><div><span class="accent">SANXIA　 /　119</span><h1>選擇關卡</h1><div id="progress"></div></div><nav><button id="stageSettings">設定</button><button id="toHome">返回主頁</button></nav></header><div id="stages"></div></section></main><div id="home"><section><div class="smallcap">SANXIA　/　EMS</div><h1>三峽出勤<em>119</em></h1><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><div class="options"><button id="homeSettings">設定</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></div></section><aside>新北・三峽　｜　救護駕駛模擬</aside>
 <dialog id="manual"><h2>出勤操作</h2><p>W / S　加速、煞車與倒車<br>A / D　轉向　　空白鍵　手煞車<br>Q　警示燈　 E　警笛　 H　喇叭<br>C　切換視角　 R　回正　 Esc　暫停</p><p>按 M 展開地圖。紅色代表壅塞，橘色代表車多。點選道路可指定途經路口，也能直接轉進別條街。駛上人行道會減速。抵達現場 15 公尺內即完成任務。</p><form method="dialog"><button>關閉</button></form></dialog></div>
 <img hidden id="localshops" src="localshops.png"><img hidden id="beida" src="beida.png"><img hidden id="heritage" src="heritage.png"><img hidden id="civil" src="civil.png"><img hidden id="street" src="street.png"><img hidden id="fleet" src="fleet.png">
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas><div id="shade"></div>
@@ -146,4 +168,4 @@ html,body{width:100%;height:100%;overflow:hidden}
  <div id="pedals"><button id="stop">煞車<small>再按倒車</small></button><button id="gas">油門</button></div>
 </div>
 <div id="notice" hidden></div><section id="screen" class="glass">正在載入三峽分隊…</section>
-<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=levels2";document.body.append(s)})</script></html>
+<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=night4";document.body.append(s)})</script></html>
