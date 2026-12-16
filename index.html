@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>三峽出勤 119｜海川市救護隊</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>三峽出勤 119｜海川市救護隊</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#132433;color:white;font:16px/1.55 "Microsoft JhengHei",sans-serif;overflow:hidden}canvas{display:block}#view{position:absolute;inset:0}button,select{color:inherit;font:inherit;cursor:pointer;font-weight:bold;border:1px solid #ffffff38;border-radius:8px;padding:10px 14px;background:#233747}button:hover,select:hover{filter:brightness(1.18)}select{appearance:none;width:100%;padding-right:32px;background:#233747 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12'%3E%3Cpath fill='none' stroke='white' stroke-width='2' d='M3 3l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}option{background:#183043}.glass{background:#0b1d2bea;border:1px solid #ffffff30;box-shadow:0 10px 32px #07162638;border-radius:16px;backdrop-filter:blur(12px)}
 #brand,#clock,#guidance,#instrument,#mapbox,#keys,#cab,#screen,#notice{position:absolute}#brand{top:24px;left:26px;display:flex;gap:12px;align-items:center;font-weight:bold;font-size:21px;letter-spacing:2px;text-shadow:0 1px 5px #1238}b.logo{background:#ec493a;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;color:white;font:bold 34px Arial;text-shadow:none}#clock{top:23px;right:25px;padding:10px 20px;display:flex;gap:24px;font-weight:bold}#screen{left:4%;top:50%;transform:translateY(-50%);padding:26px 28px;width:min(380px,38vw);max-height:82vh;overflow:auto}h1,h2,h3,p{margin:0}h1{font-size:31px;line-height:1.35;margin:8px 0}h2{font-size:21px;margin:8px 0}p{color:#d8e4ec;margin:9px 0 17px}.accent{color:#83edd4;font-weight:bold;letter-spacing:1px}.alert{color:#ff9380;font-weight:bold;letter-spacing:3px;font-size:14px}.pair{display:flex;justify-content:space-between;align-items:center;gap:9px;margin:12px 0}.pair>*{flex:1}small{color:#b2c8d5;font-size:14px;display:block}.number{font:700 24px Consolas,monospace}.primary{background:#ff5b42;border:none;color:white;width:100%;font-size:18px;letter-spacing:2px;padding:13px;margin-top:12px}hr{border:0;border-top:1px solid #ffffff2e;margin:17px 0}#keys{bottom:20px;left:50%;transform:translateX(-50%);padding:9px 16px;white-space:nowrap;font-size:14px}kbd{border:1px solid #ffffff45;border-radius:5px;padding:2px 5px;margin-right:3px;background:#ffffff16;font:600 14px monospace}#guidance{top:24px;left:50%;transform:translateX(-50%);padding:12px 24px;min-width:220px;text-align:center;font-size:21px;font-weight:bold}#mapbox{bottom:76px;right:26px;overflow:hidden;padding:6px}#map{width:clamp(210px,21vw,315px);height:auto;border-radius:11px}#mapbox.waiting{bottom:76px;right:22px}#mapbox.waiting #map{width:clamp(185px,17vw,255px)}#mapbox.full{top:50%;left:50%;bottom:auto;right:auto;transform:translate(-50%,-50%);z-index:5}#mapbox.full #map{width:min(78vw,78vh)}#mapcaption{display:flex;justify-content:space-between;font-size:14px;padding:5px 6px 1px}#instrument{left:26px;bottom:76px;padding:12px 20px}#speed{font:bold 48px Consolas}#lamps{display:flex;gap:8px;font-size:14px}#lamps span{padding:3px 8px;background:#294050;border-radius:5px}.on{background:#dd4337!important}#notice{left:50%;bottom:20%;transform:translateX(-50%);padding:6px 12px;background:#0e202de8;border-radius:7px}#screen.center{left:50%;transform:translate(-50%,-50%);width:min(520px,94vw);max-height:94vh}#cab{bottom:0;width:100%;height:100%;pointer-events:none}#help{font-size:15px;line-height:2;color:#d4e3ed}#shade{position:absolute;inset:0;background:linear-gradient(90deg,#04121f80,transparent 57%),linear-gradient(#06172850,transparent 20%,transparent 70%,#05182255);pointer-events:none}
@@ -15,6 +15,95 @@
 #home dialog{background:#101f2c;color:white;border:1px solid #ffffff45;border-radius:16px;max-width:460px;padding:28px}#home dialog::backdrop{background:#081423a6}#home dialog button{width:100%;text-align:center}
 #homeLink{display:block;width:100%;margin-top:10px;padding:7px}
 @media(max-height:650px){#home h1{font-size:56px}#home button{padding:9px 18px}#home #play{margin-top:15px}}
+#touchPanel,.mobileText{display:none}
+.touch{--l:max(12px,env(safe-area-inset-left));--r:max(12px,env(safe-area-inset-right));--b:max(12px,env(safe-area-inset-bottom));--t:max(9px,env(safe-area-inset-top));--wheel:clamp(120px,min(35vw,36dvh),175px);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.touch button{touch-action:manipulation}
+.touch #keys,.touch #brand,.touch #lamps,.touch .desktopText,.touch #clock,.touch #mapbox.waiting:not(.full){display:none}
+.touch .mobileText{display:inline}
+.touch #touchPanel{position:fixed;inset:0;display:block;pointer-events:none;z-index:4}
+.touch #touchPanel button{pointer-events:auto;touch-action:none;padding:0;min-width:44px;min-height:44px;font-size:15px;line-height:1.3;color:white;border:1px solid #ffffff67;background:#102331df;box-shadow:inset 0 1px #ffffff28,0 3px 10px #00102040;border-radius:13px}
+.touch #touchPanel button.active,.touch #touchPanel button:active{background:#d74431;border-color:#ffb4a0}
+#tools,#alerts,#pedals{position:absolute;display:flex;gap:7px}
+#tools{top:var(--t);right:var(--r)}
+#tools button{width:49px}
+#alerts{right:var(--r);bottom:calc(var(--b) + clamp(75px,21dvh,110px) + 8px)}
+#alerts button{width:clamp(48px,7vw,64px)}
+#pedals{right:var(--r);bottom:var(--b);align-items:end}
+.touch #touchPanel #gas,.touch #touchPanel #stop{height:clamp(75px,21dvh,110px);width:clamp(65px,10vw,87px);border-radius:17px;font-size:18px;background:linear-gradient(#284c56ed,#132e38ef)}
+.touch #touchPanel #gas{background:linear-gradient(#169a7def,#126d62ef)}
+.touch #touchPanel #stop{border:2px solid #ff8876}
+.touch #touchPanel #stop.active{background:#da432f}
+.touch #touchPanel #gas.active{background:#0cb894}
+#pedals button small{color:white;font-size:12px;margin-top:4px}
+#touchPanel #wheel{position:absolute;bottom:var(--b);left:var(--l);width:var(--wheel);height:var(--wheel);border-radius:50%;background:#0a182580;border:2px solid #e7f4f6a3;overflow:hidden}
+#wheel svg{width:100%;height:100%;display:block}
+.touch #instrument{left:calc(var(--l) + var(--wheel) + 10px);bottom:var(--b);padding:4px 9px;font-size:12px;line-height:1.2;pointer-events:none}
+.touch #speed{font-size:24px}
+.touch #guidance{top:var(--t);min-width:155px;padding:6px 12px;font-size:16px;white-space:nowrap;pointer-events:none}
+.touch #guidance small{font-size:13px;color:white}
+.touch #mapbox:not(.full){top:var(--t);left:var(--l);right:auto;bottom:auto;padding:3px;border-radius:12px}
+.touch #mapbox:not(.full) #map{width:clamp(105px,31dvh,174px)}
+.touch #mapbox:not(.full) #mapcaption{display:none}
+.touch #notice{bottom:auto;top:calc(var(--t) + 65px);font-size:13px;width:max-content;max-width:55vw;pointer-events:none;text-align:center}
+.touch #mapbox.full{width:min(94vw,80dvh);max-height:94dvh;box-shadow:0 0 0 120vmax #061722b8}
+.touch #maptools button{min-height:44px}
+.touch #screen,.touch #screen.center{max-height:calc(100dvh - var(--t) - var(--b));overscroll-behavior:contain}
+.touch #screen{left:var(--l);width:min(365px,49vw);padding:16px}
+.touch #screen.center{left:50%;width:min(460px,91vw)}
+.touch #home{padding:max(15px,env(safe-area-inset-top)) max(6%,var(--l));align-items:safe center}
+.touch #home aside{display:none}
+.touch #home dialog{max-height:88dvh;max-width:92vw;overflow-y:auto}
+.touch #home dialog p{font-size:15px}
+.touch #home button{min-height:45px}
+.touch #home #play:disabled{opacity:.7}
+.touch #view,.touch #map,.touch #cab{touch-action:none}
+.touch #screen h1{font-size:23px}
+.touch #screen p{margin:5px 0 8px}
+.touch #screen .pair,.touch #screen hr{margin:8px 0}
+@media(orientation:landscape){
+ .touch #mapbox.full{width:min(94vw,138dvh);display:grid;grid-template-columns:min(69dvh,50vw) 1fr;gap:10px;padding:10px}
+ .touch #mapbox.full #mapcaption{display:none}
+ .touch #mapbox.full #maptools{display:flex;flex-direction:column;align-items:stretch;justify-content:center}
+ .touch #maptools button{margin:3px 0}
+ .touch #maptools small{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:510px){
+ .touch #home h1{font-size:clamp(36px,12dvh,58px);margin:9px 0}
+ .touch #home button,.touch #home #play{margin:7px 0;padding:8px 16px;font-size:16px}
+ .touch #screen:not(.center){font-size:14px;padding:10px 14px}
+ .touch #screen:not(.center) .number{font-size:19px}
+ .touch #screen:not(.center) h1{font-size:21px;display:inline-block;margin:4px 12px 2px 0}
+ .touch #screen:not(.center) .accent{display:inline-block}
+ .touch #screen:not(.center) #homeLink,.touch #screen:not(.center) #start{width:48%;font-size:15px;padding:10px 3px;display:inline-block}
+ .touch #screen:not(.center) #homeLink{margin-left:4%}
+ .touch #guidance{font-size:14px;min-width:130px;max-width:40vw;white-space:normal}
+ .touch #notice{max-width:36vw}
+}
+@media(orientation:portrait){
+ .touch #home{align-items:end;padding-bottom:calc(var(--b) + 5vh);background-position:66% center}
+ .touch #home section{width:100%}
+ .touch #home h1{position:absolute;top:calc(var(--t) + 2vh);font-size:clamp(45px,14vw,72px)}
+ .touch #home .smallcap{display:none}
+ .touch #home button{width:100%;text-align:center}
+ .touch #screen:not(.center){left:50%;transform:translate(-50%,-50%);width:min(92vw,390px)}
+ .touch #mapbox:not(.full){left:auto;right:var(--r)}
+ .touch #mapbox:not(.full) #map{width:min(34vw,170px)}
+ .touch #guidance{left:var(--l);transform:none;width:54vw;white-space:normal;padding:8px}
+ .touch #tools{right:auto;left:var(--l);top:calc(var(--t) + 90px)}
+ .touch #tools button{width:clamp(44px,14vw,62px)}
+ .touch #instrument{left:var(--l);bottom:calc(var(--b) + var(--wheel) + 10px)}
+ .touch #alerts{bottom:calc(var(--b) + 114px)}
+ .touch #alerts button{width:clamp(48px,14vw,64px)}
+ .touch #touchPanel #gas,.touch #touchPanel #stop{height:105px;width:clamp(68px,21vw,100px)}
+ .touch #notice{top:calc(var(--t) + 153px);max-width:85vw}
+}
+@media(max-width:370px){.touch #alerts{gap:4px}.touch #tools{gap:4px}.touch #guidance small{font-size:12px}}
+
+html,body{width:100%;height:100%;overflow:hidden}
+#view{width:100vw!important;height:100dvh!important;position:fixed}
+.touch #cab{width:100vw;height:100dvh;position:fixed}
+.touch #mapbox.full #map{max-width:100%}
+.touch #home section{min-width:0}
 </style>
 <div id="home"><section><div class="smallcap">SANXIA　/　EMS</div><h1>三峽出勤<em>119</em></h1><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></section><aside>新北・三峽　｜　救護駕駛模擬</aside>
 <dialog id="manual"><h2>出勤操作</h2><p>W / S　加速、煞車與倒車<br>A / D　轉向　　空白鍵　手煞車<br>Q　警示燈　 E　警笛　 H　喇叭<br>C　切換視角　 R　回正　 Esc　暫停</p><p>按 M 展開地圖。紅色代表壅塞，橘色代表車多。點選道路可指定途經路口，也能直接轉進別條街。駛上人行道會減速。抵達現場 15 公尺內即完成任務。</p><form method="dialog"><button>關閉</button></form></dialog></div>
@@ -25,5 +114,16 @@
 <div id="instrument" class="glass" hidden><div><span id="speed">0</span> km/h　<b id="gear">D</b></div><div id="lamps"><span id="light">Q 警燈</span><span id="siren">E 警笛</span><span id="horn">H 喇叭</span></div></div>
 <div id="mapbox" class="glass"><canvas id="map" width="580" height="580"></canvas><div id="mapcaption"><span id="dest"></span><span style="color:#ff716c">● 壅塞</span><span>M 全圖</span></div><div id="maptools"><div id="mapHint"></div><small><b style="color:#ff6570">紅色壅塞</b>　<b style="color:#ffb142">橘色車多</b>　<b style="color:#61edc0">綠色導航</b><br>近端依實際車流，遠端依車流係數預估</small><div><button id="cancelVia" hidden>取消途經</button> <button id="closeMap">關閉地圖</button></div></div></div>
 <div id="keys" class="glass"><kbd>W S</kbd>油門／煞車　<kbd>A D</kbd>轉向　<kbd>Q</kbd>警燈　<kbd>E</kbd>警笛　<kbd>H</kbd>喇叭　<kbd>C</kbd>視角　<kbd>R</kbd>回正　<kbd>Esc</kbd>暫停</div>
+<div id="touchPanel" hidden>
+ <div id="tools"><button id="cameraBtn">視角</button><button id="recoverBtn">回正</button><button id="pauseBtn">暫停</button></div>
+ <button id="wheel" aria-label="左右滑動轉向，放開回正"><svg viewBox="0 0 140 140" aria-hidden="true">
+ <g id="spokes"><circle cx="70" cy="70" r="57" fill="none" stroke="#07151e" stroke-width="20"/><circle cx="70" cy="70" r="57" fill="none" stroke="#566573" stroke-width="12"/>
+ <path d="M16 58L62 62 78 62 124 58 124 73 84 80 78 125H62L56 80 16 73Z" fill="#9aa9b2" stroke="#091922" stroke-width="3"/>
+ <circle cx="70" cy="70" r="23" fill="#1b2c3a" stroke="#80969e" stroke-width="3"/>
+ <path d="M70 6v15" stroke="#60f9d3" stroke-width="8"/>
+ </g><path d="M62 65l-6 5 6 5m16-10 6 5-6 5" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button>
+ <div id="alerts"><button id="touchLights" aria-pressed="false">警燈</button><button id="touchSiren" aria-pressed="false">警笛</button><button id="touchHorn">喇叭</button></div>
+ <div id="pedals"><button id="stop">煞車<small>再按倒車</small></button><button id="gas">油門</button></div>
+</div>
 <div id="notice" hidden></div><section id="screen" class="glass">正在載入三峽分隊…</section>
-<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js";document.body.append(s)})</script></html>
+<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=touch1";document.body.append(s)})</script></html>
