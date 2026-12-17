@@ -36,6 +36,15 @@
 .touch #touchPanel #gas.active{background:#0cb894}
 #pedals button small{color:white;font-size:12px;margin-top:4px}
 #touchPanel #wheel{position:absolute;bottom:var(--b);left:var(--l);width:var(--wheel);height:var(--wheel);border-radius:50%;background:#0a182580;border:2px solid #e7f4f6a3;overflow:hidden}
+#turnKeys{position:absolute;display:flex;gap:8px;left:var(--l);bottom:var(--b);width:min(var(--wheel),calc(100vw - var(--l) - var(--r) - 2 * clamp(68px,21vw,100px) - 16px))}
+.touch #touchPanel #turnKeys button{flex:1;display:grid;place-items:center;border-radius:18px;height:clamp(75px,21dvh,110px);border:2px solid #b1d8e5b0;background:linear-gradient(#284c56ed,#132e38ef)}
+.touch #touchPanel #turnKeys button.active{background:#cc442d;border-color:#ffd1b7}
+#turnKeys svg{width:42px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#settings label:has(:disabled){opacity:.52}
+@media(orientation:portrait){
+ .touch #touchPanel #turnKeys button{height:105px}
+ .touch:has(#turnKeys:not([hidden])) #instrument{bottom:calc(var(--b) + 115px)}
+}
 #wheel svg{width:100%;height:100%;display:block}
 .touch #instrument{left:calc(var(--l) + var(--wheel) + 10px);bottom:var(--b);padding:4px 9px;font-size:12px;line-height:1.2;pointer-events:none}
 .touch #speed{font-size:24px}
@@ -187,18 +196,34 @@ body:has(#home:not([hidden]),#levelsPage:not([hidden])) #townArt{display:block}
 .touch #scoopPanel{width:49px;height:46px;top:calc(var(--t) + 62px);right:var(--r)}
 .touch #scoopView{top:calc(var(--t) + 51px);right:calc(var(--r) + 60px);left:auto;width:min(21vw,34dvh)}
 @media(orientation:portrait){.touch #scoopPanel{left:var(--l);right:auto;top:calc(var(--t) + 160px)}.touch #scoopView{right:var(--r);top:calc(var(--t) + min(34vw,170px) + 18px);width:48vw}}
+body.fire #townArt>div{background-image:url(pumper.png)}
+body.fire #townArt b{display:none}
+body.fire #launch{background:linear-gradient(#138ed8,#075590);box-shadow:inset 0 -4px #063758}
+#home #services{display:flex;gap:3px;width:clamp(220px,23vw,330px);padding:4px;background:#071422bd;border:1px solid #ffffff4a;border-radius:13px}
+#home #services button{flex:1;min-height:36px;width:auto;margin:0;padding:8px 2px;font-size:14px;letter-spacing:.5px;text-align:center;color:#d2dce7;background:transparent;border:0;border-radius:9px}
+#home #services button[aria-pressed=true]{background:#f2f6f9;color:#132337;font-weight:800}
+#home #services button:hover{color:#ff846b}
+#home #play{margin-top:12px}
+@media(orientation:portrait){#home #services{width:100%}.touch.fire #townArt>div{left:72%;transform:translate(-72%,-50%)}}
+@media(orientation:landscape) and (max-height:430px){
+ .touch #home h1{font-size:clamp(30px,10dvh,43px);margin:5px 0}
+ .touch #home button,.touch #home #play{min-height:35px;margin:5px 0;padding:6px 12px}
+ .touch #home #services button{min-height:30px;padding:5px 1px}
+ .touch #home .options button{margin:0}
+}
 </style><dialog id="photoDialog"><img id="largePhoto" alt="出勤影像"><form method="dialog"><span id="photoTitle"></span><button>關閉</button></form></dialog><div id="townArt" aria-hidden="true"><div><b>石燈老街</b><b>海川名產</b></div></div>
 <dialog id="settings" aria-labelledby="prefTitle"><h2 id="prefTitle">遊戲設定</h2>
 <label><span>預設第一人稱視角<small>關閉後以第三人稱出勤，途中可切換。</small></span><input role="switch" type="checkbox" id="firstPref" checked></label>
 <label><span>嚴格碰撞判定<small>開啟後，第一次碰撞就會出勤失敗，成績不列入最快紀錄。</small></span><input role="switch" type="checkbox" id="strictPref"></label>
+<label><span>左右按鍵轉向<small>以左右鍵取代觸控方向盤，按住轉向，放開回正。</small></span><input role="switch" type="checkbox" id="arrowPref"></label>
 <label><span>降低方向盤靈敏度<small>滿舵所需角度從 45° 增至 60°，最大轉向角度不變。</small></span><input role="switch" type="checkbox" id="steerPref"></label>
 <label><span>限速 80 km/h<small>最高時速限制為 80 公里，油門加速度降低 30%。</small></span><input role="switch" type="checkbox" id="limitPref"></label>
 <form method="dialog"><button>完成</button></form></dialog>
-<main id="levelsPage" hidden><section><header><div><span class="accent">HAICHUAN　 /　119</span><h1>選擇關卡</h1><div id="progress"></div></div><nav><button id="stageSettings">設定</button><button id="toHome">返回主頁</button></nav></header><div id="stages"></div></section></main><div id="home"><section><div class="smallcap">HAICHUAN　/　EMS</div><h1>海川出勤<em>119</em></h1><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><div class="options"><button id="homeSettings">設定</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></div></section><aside>海川市・澄灣區　｜　救護駕駛模擬</aside>
-<dialog id="manual"><h2>出勤操作</h2><p>W / S　加速、煞車與倒車<br>A / D　轉向　　空白鍵　手煞車<br>Q　警示燈　 E　警笛　 H　喇叭　J　高音警笛<br>C　切換視角　 R　回正　 Esc　暫停</p><p>路口按住 J 提醒人車停讓，注意仍有車輛可能拒讓。按 M 展開地圖。紅色代表壅塞，橘色代表車多。點選道路可指定途經路口，也能直接轉進別條街。駛上人行道會減速。抵達現場 15 公尺內即完成任務。</p><form method="dialog"><button>關閉</button></form></dialog></div>
+<main id="levelsPage" hidden><section><header><div><span class="accent">HAICHUAN　 /　119</span><h1>選擇關卡</h1><div id="progress"></div></div><nav><button id="stageSettings">設定</button><button id="toHome">返回主頁</button></nav></header><div id="stages"></div></section></main><div id="home"><section><div class="smallcap">HAICHUAN　/　EMS</div><h1><span id="serviceTitle">海川出勤</span><em>119</em></h1><div id="services" role="group" aria-label="出勤模式"><button id="emsMode" aria-pressed="true">救護車模式</button><button id="fireMode" aria-pressed="false">消防車模式</button></div><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><div class="options"><button id="homeSettings">設定</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></div></section><aside>海川市・澄灣區　｜　救護駕駛模擬</aside>
+<dialog id="manual"><h2>出勤操作</h2><p>W / S　加速、煞車與倒車<br>A / D　轉向　　空白鍵　手煞車<br>Q　警示燈　 E　警笛　 H　喇叭　J　高音警笛<br>C　切換視角　 R　回正　 Esc　暫停</p><p>路口按住 J 提醒人車停讓，注意仍有車輛可能拒讓。按 M 展開地圖。紅色代表壅塞，橘色代表車多。點選道路可指定途經路口，也能直接轉進別條街。駛上人行道會減速。抵達現場 15 公尺內即完成任務。</p><p id="abilityHelp"></p><form method="dialog"><button>關閉</button></form></dialog></div>
 <img hidden id="localshops" src="localshops.png"><img hidden id="beida" src="beida.png"><img hidden id="heritage" src="heritage.png"><img hidden id="civil" src="civil.png"><img hidden id="street" src="street.png"><img hidden id="fleet" src="fleet.png">
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas><div id="shade"></div>
-<div id="brand"><b class="logo">+</b>海川出勤 <span style="font:italic 900 25px Arial">119</span></div>
+<div id="brand"><b class="logo">+</b><strong id="brandTitle">海川出勤</strong> <span style="font:italic 900 25px Arial">119</span></div>
 <div id="clock" class="glass"></div><div id="guidance" class="glass" hidden></div>
 <div id="instrument" class="glass" hidden><div><span id="speed">0</span> km/h　<b id="gear">D</b></div><div id="lamps"><span id="light">Q 警燈</span><span id="siren">E 警笛</span><span id="horn">H 喇叭</span><span id="high">J 高音</span></div></div>
 <div id="mapbox" class="glass"><canvas id="map" width="580" height="580"></canvas><div id="mapcaption"><span id="dest"></span><span style="color:#ff716c">● 壅塞</span><span>M 全圖</span></div><div id="maptools"><div id="mapHint"></div><small><b style="color:#ff6570">紅色壅塞</b>　<b style="color:#ffb142">橘色車多</b>　<b style="color:#61edc0">綠色導航</b><br>近端依實際車流，遠端依車流係數預估</small><div><button id="cancelVia" hidden>取消途經</button> <button id="closeMap">關閉地圖</button></div></div></div>
@@ -206,6 +231,10 @@ body:has(#home:not([hidden]),#levelsPage:not([hidden])) #townArt{display:block}
 <div id="scoopPanel" hidden><button id="launch" disabled title="剷除（F）">剷除</button><button id="lid" aria-label="掀開護蓋" aria-expanded="false" aria-controls="launch" title="開關護蓋（F）"></button></div><div id="scoopView" hidden></div>
 <div id="touchPanel" hidden>
  <div id="tools"><button id="cameraBtn">視角</button><button id="recoverBtn">回正</button><button id="pauseBtn">暫停</button></div>
+ <div id="turnKeys" hidden>
+  <button id="turnLeft" aria-label="左轉"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 6 10 16 20 26"/></svg></button>
+  <button id="turnRight" aria-label="右轉"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 6 22 16 12 26"/></svg></button>
+ </div>
  <button id="wheel" aria-label="左右滑動轉向，放開回正"><svg viewBox="0 0 140 140" aria-hidden="true">
  <g id="spokes"><circle cx="70" cy="70" r="57" fill="none" stroke="#07151e" stroke-width="20"/><circle cx="70" cy="70" r="57" fill="none" stroke="#566573" stroke-width="12"/>
  <path d="M16 58L62 62 78 62 124 58 124 73 84 80 78 125H62L56 80 16 73Z" fill="#9aa9b2" stroke="#091922" stroke-width="3"/>
@@ -216,4 +245,5 @@ body:has(#home:not([hidden]),#levelsPage:not([hidden])) #townArt{display:block}
  <div id="pedals"><button id="stop">煞車<small>再按倒車</small></button><button id="gas">油門</button></div>
 </div>
 <div id="notice" hidden></div><section id="screen" class="glass">正在載入海川分隊…</section>
-<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=wheel23";document.body.append(s)})</script></html>
+<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=fire27";document.body.append(s)})</script></html>
+
