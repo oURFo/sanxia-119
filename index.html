@@ -191,7 +191,7 @@ body:has(#home:not([hidden]),#levelsPage:not([hidden])) #townArt{display:block}
 <dialog id="settings" aria-labelledby="prefTitle"><h2 id="prefTitle">遊戲設定</h2>
 <label><span>預設第一人稱視角<small>關閉後以第三人稱出勤，途中可切換。</small></span><input role="switch" type="checkbox" id="firstPref" checked></label>
 <label><span>嚴格碰撞判定<small>開啟後，第一次碰撞就會出勤失敗，成績不列入最快紀錄。</small></span><input role="switch" type="checkbox" id="strictPref"></label>
-<label><span>降低方向盤靈敏度<small>方向盤轉動相同幅度時，前輪轉向角度減少 30%。</small></span><input role="switch" type="checkbox" id="steerPref"></label>
+<label><span>降低方向盤靈敏度<small>滿舵所需角度從 45° 增至 60°，最大轉向角度不變。</small></span><input role="switch" type="checkbox" id="steerPref"></label>
 <label><span>限速 80 km/h<small>最高時速限制為 80 公里，油門加速度降低 30%。</small></span><input role="switch" type="checkbox" id="limitPref"></label>
 <form method="dialog"><button>完成</button></form></dialog>
 <main id="levelsPage" hidden><section><header><div><span class="accent">HAICHUAN　 /　119</span><h1>選擇關卡</h1><div id="progress"></div></div><nav><button id="stageSettings">設定</button><button id="toHome">返回主頁</button></nav></header><div id="stages"></div></section></main><div id="home"><section><div class="smallcap">HAICHUAN　/　EMS</div><h1>海川出勤<em>119</em></h1><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><div class="options"><button id="homeSettings">設定</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></div></section><aside>海川市・澄灣區　｜　救護駕駛模擬</aside>
@@ -216,4 +216,4 @@ body:has(#home:not([hidden]),#levelsPage:not([hidden])) #townArt{display:block}
  <div id="pedals"><button id="stop">煞車<small>再按倒車</small></button><button id="gas">油門</button></div>
 </div>
 <div id="notice" hidden></div><section id="screen" class="glass">正在載入海川分隊…</section>
-<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=controls22";document.body.append(s)})</script></html>
+<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=wheel23";document.body.append(s)})</script></html>
