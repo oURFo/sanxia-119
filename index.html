@@ -211,15 +211,87 @@ body.fire #launch{background:linear-gradient(#138ed8,#075590);box-shadow:inset 0
  .touch #home #services button{min-height:30px;padding:5px 1px}
  .touch #home .options button{margin:0}
 }
+#home .options{gap:5px}
+#home .options button{width:auto;flex:1.5;font-size:14px;letter-spacing:0;padding-inline:0;white-space:nowrap}
+#home .options #homeSettings{flex:1}
+#home .options #openLearn{border-color:#8ae3d3;color:#a6f8e1;background:#123538dc}
+.coach{width:min(540px,94vw);max-height:94dvh;overflow:auto;padding:clamp(14px,3vw,24px);color:#f5fafc;background:#102431;border:1px solid #536b79;border-radius:20px;box-shadow:0 18px 80px #00101fc9}
+.coach::backdrop{background:#04101dd6;backdrop-filter:blur(6px)}
+.coachBar,.coach footer,.choices,#chapters,.tip b{display:flex;align-items:center;gap:8px}
+.coachBar strong,.tip em,#steerRead{color:#79ead2}
+.coachBar span,#pickNote,.choices small{font-size:14px;color:#b9ceda}
+.coachBar button{margin-left:auto;background:transparent;padding:5px 12px}
+.coach h2{font-size:clamp(20px,4vw,25px);margin:14px 0 6px}
+.choices{margin:14px 0;gap:12px}
+.choices button{flex:1;display:grid;justify-items:center;padding:16px 3px;font-size:19px;border-radius:14px}
+.choices button:is(:hover,:focus-visible){border-color:#73ead1;background:#18404b}
+.choices svg,.choices span{display:grid;place-content:center;height:74px;width:88px;font-size:27px;color:#86f0d7}
+.choices small{font-weight:400;font-size:clamp(11px,3vw,14px)}
+#chapters{margin-top:12px;gap:4px}
+#chapters button{flex:1;padding:8px 0;font-size:14px;background:#1b3343;border:0}
+#chapters [aria-current=true]{background:#93eed8;color:#082c32}
+.tip{padding:10px 0;border-bottom:1px solid #ffffff1c}
+.tip span{font-size:15px;color:#cae0ed;display:block;margin-top:3px}
+.tip em{margin-left:auto;font-size:13px;font-style:normal}
+#learn[open]{display:flex;flex-direction:column}
+#learn>*{flex-shrink:0}
+#learn #lesson{flex-shrink:1;overflow-y:auto;overscroll-behavior:contain}
+.coach footer{margin-top:14px}
+.coach footer button{flex:1}
+.coach button:disabled{opacity:.4}
+#advance{background:#d9442b}
+#editPrefs,#tryPick{margin-top:12px;color:#98f1dd}
+.drill{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:14px}
+.drill>div:first-child{text-align:center}
+#practice{display:flex;justify-content:center;gap:5px}
+#practice button{touch-action:none;user-select:none;padding:0;width:45%;height:76px;font-size:26px}
+#practice button:active{background:#da4a30}
+#practice .tryWheel{background:none;width:min(100%,145px);height:auto;border-radius:50%;overflow:hidden}
+.tryWheel svg{width:100%;display:block;pointer-events:none}
+.gauge{background:#4a6878;border-radius:5px;height:5px;margin:12px auto;position:relative;width:90%}
+#turnNeedle{background:#77f2d6;width:11px;height:11px;border-radius:50%;position:absolute;left:50%;top:-3px;transform:translateX(-50%)}
+@media(max-height:500px){
+ .coach{padding:10px 16px;width:min(690px,96vw)}
+ .coach h2,.coach footer,#chapters,.choices{margin:5px 0}
+ .coach h2{font-size:18px}
+ .coach button,#chapters button{padding:5px}
+ .tip{padding:4px 0;font-size:14px}.tip span{font-size:13px}
+ .choices button{padding:7px}.choices span,.choices svg{height:60px}
+ #practice .tryWheel{width:90px}.drill{grid-template-columns:32% 1fr}
+ .gauge{margin:6px auto}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #prefList{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px}
+ #lesson:has(#prefList){position:relative}
+ #editPrefs{align-self:center;margin:0}
+ #prefList .tip span{font-size:12px;line-height:1.35}
+}
+@media(max-height:350px){
+ #practice .tryWheel{width:72px}
+ #steerRead{font-size:13px;line-height:1}
+ .drill{line-height:1.3}
+ #learn .coachBar button{padding:2px 8px}
+ #learn h2{margin:3px 0}
+}
 </style><dialog id="photoDialog"><img id="largePhoto" alt="出勤影像"><form method="dialog"><span id="photoTitle"></span><button>關閉</button></form></dialog><div id="townArt" aria-hidden="true"><div><b>石燈老街</b><b>海川名產</b></div></div>
+<dialog class="coach" id="chooseTurn" aria-labelledby="pickTitle">
+<div class="coachBar"><strong>觸控設定</strong><button id="pickBack">返回</button></div>
+<h2 id="pickTitle">想怎麼轉向？</h2>
+<div class="choices"><button id="pickWheel">方向盤<small>滑動控制轉向幅度</small></button><button id="pickKeys"><span aria-hidden="true">❮　❯</span>左右按鍵<small>按住轉向，放開回正</small></button></div>
+<div id="pickNote"></div></dialog>
+<dialog class="coach" id="learn" aria-labelledby="lessonTitle">
+<div class="coachBar"><strong>新手教學</strong><span id="lessonCount"></span><button id="closeLearn">關閉</button></div>
+<nav id="chapters" aria-label="教學章節"></nav>
+<h2 id="lessonTitle" aria-live="polite"></h2><div id="lesson"></div>
+<footer><button id="previous">上一步</button><button id="advance">下一步</button></footer></dialog>
 <dialog id="settings" aria-labelledby="prefTitle"><h2 id="prefTitle">遊戲設定</h2>
-<label><span>預設第一人稱視角<small>關閉後以第三人稱出勤，途中可切換。</small></span><input role="switch" type="checkbox" id="firstPref" checked></label>
-<label><span>嚴格碰撞判定<small>開啟後，第一次碰撞就會出勤失敗，成績不列入最快紀錄。</small></span><input role="switch" type="checkbox" id="strictPref"></label>
+<label><span>預設第一人稱視角<small>開啟時從駕駛座出發，關閉時從車後看。途中可切換視角。</small></span><input role="switch" type="checkbox" id="firstPref" checked></label>
+<label><span>嚴格碰撞判定<small>關閉時只記錄碰撞次數。開啟後首次碰撞即失敗，不列入最快紀錄。</small></span><input role="switch" type="checkbox" id="strictPref"></label>
 <label><span>左右按鍵轉向<small>以左右鍵取代觸控方向盤，按住轉向，放開回正。</small></span><input role="switch" type="checkbox" id="arrowPref"></label>
 <label><span>降低方向盤靈敏度<small>滿舵所需角度從 45° 增至 60°，最大轉向角度不變。</small></span><input role="switch" type="checkbox" id="steerPref"></label>
 <label><span>限速 80 km/h<small>最高時速限制為 80 公里，油門加速度降低 30%。</small></span><input role="switch" type="checkbox" id="limitPref"></label>
 <form method="dialog"><button>完成</button></form></dialog>
-<main id="levelsPage" hidden><section><header><div><span class="accent">HAICHUAN　 /　119</span><h1>選擇關卡</h1><div id="progress"></div></div><nav><button id="stageSettings">設定</button><button id="toHome">返回主頁</button></nav></header><div id="stages"></div></section></main><div id="home"><section><div class="smallcap">HAICHUAN　/　EMS</div><h1><span id="serviceTitle">海川出勤</span><em>119</em></h1><div id="services" role="group" aria-label="出勤模式"><button id="emsMode" aria-pressed="true">救護車模式</button><button id="fireMode" aria-pressed="false">消防車模式</button></div><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><div class="options"><button id="homeSettings">設定</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></div></section><aside>海川市・澄灣區　｜　救護駕駛模擬</aside>
+<main id="levelsPage" hidden><section><header><div><span class="accent">HAICHUAN　 /　119</span><h1>選擇關卡</h1><div id="progress"></div></div><nav><button id="stageSettings">設定</button><button id="toHome">返回主頁</button></nav></header><div id="stages"></div></section></main><div id="home"><section><div class="smallcap">HAICHUAN　/　EMS</div><h1><span id="serviceTitle">海川出勤</span><em>119</em></h1><div id="services" role="group" aria-label="出勤模式"><button id="emsMode" aria-pressed="true">救護車模式</button><button id="fireMode" aria-pressed="false">消防車模式</button></div><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><div class="options"><button id="homeSettings">設定</button><button id="openLearn">新手教學</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></div></section><aside>海川市・澄灣區　｜　救護駕駛模擬</aside>
 <dialog id="manual"><h2>出勤操作</h2><p>W / S　加速、煞車與倒車<br>A / D　轉向　　空白鍵　手煞車<br>Q　警示燈　 E　警笛　 H　喇叭　J　高音警笛<br>C　切換視角　 R　回正　 Esc　暫停</p><p>路口按住 J 提醒人車停讓，注意仍有車輛可能拒讓。按 M 展開地圖。紅色代表壅塞，橘色代表車多。點選道路可指定途經路口，也能直接轉進別條街。駛上人行道會減速。抵達現場 15 公尺內即完成任務。</p><p id="abilityHelp"></p><form method="dialog"><button>關閉</button></form></dialog></div>
 <img hidden id="localshops" src="localshops.png"><img hidden id="beida" src="beida.png"><img hidden id="heritage" src="heritage.png"><img hidden id="civil" src="civil.png"><img hidden id="street" src="street.png"><img hidden id="fleet" src="fleet.png">
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas><div id="shade"></div>
@@ -245,5 +317,6 @@ body.fire #launch{background:linear-gradient(#138ed8,#075590);box-shadow:inset 0
  <div id="pedals"><button id="stop">煞車<small>再按倒車</small></button><button id="gas">油門</button></div>
 </div>
 <div id="notice" hidden></div><section id="screen" class="glass">正在載入海川分隊…</section>
-<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=fire27";document.body.append(s)})</script></html>
+<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=guide28";document.body.append(s)})</script></html>
+
 
