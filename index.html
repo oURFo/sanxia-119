@@ -16,7 +16,7 @@
 #homeLink{display:block;width:100%;margin-top:10px;padding:7px}
 @media(max-height:650px){#home h1{font-size:56px}#home button{padding:9px 18px}#home #play{margin-top:15px}}
 #touchPanel,.mobileText{display:none}
-.touch{--l:max(12px,env(safe-area-inset-left));--r:max(12px,env(safe-area-inset-right));--b:max(12px,env(safe-area-inset-bottom));--t:max(9px,env(safe-area-inset-top));--wheel:clamp(120px,min(35vw,36dvh),175px);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.touch{--l:max(12px,env(safe-area-inset-left));--r:max(12px,env(safe-area-inset-right));--b:max(12px,env(safe-area-inset-bottom));--t:max(9px,env(safe-area-inset-top));--wheel:clamp(140px,min(43.75vw,45dvh),219px);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .touch button{touch-action:manipulation}
 .touch #keys,.touch #brand,.touch #lamps,.touch .desktopText,.touch #clock,.touch #mapbox.waiting:not(.full){display:none}
 .touch .mobileText{display:inline}
@@ -138,6 +138,14 @@ html,body{width:100%;height:100%;overflow:hidden}
 #settings input:before{content:'';display:block;width:18px;height:18px;background:white;border-radius:50%}
 #settings input:checked:before{transform:translateX(20px)}
 #settings button{width:100%;background:#d6432d}
+@media(orientation:landscape) and (max-height:520px){
+ #settings[open]{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;width:min(720px,94vw);padding:14px 18px}
+ #settings h2,#settings form{grid-column:1/-1}
+ #settings h2{font-size:20px;margin:0 0 6px}
+ #settings label{padding:9px 0;font-size:15px}
+ #settings small{font-size:13px;line-height:1.4}
+ #settings button{margin:4px 0 0;padding:9px}
+}
 .touch #touchPanel #tools button,.touch #touchPanel #alerts button{position:relative;min-width:0;min-height:0;width:40px;height:32px;font-size:13px;border-radius:9px;background-color:#102331b0}
 .touch #touchPanel #alerts button{width:46px;height:36px}
 .touch #touchPanel :is(#alerts,#tools) button:is(.active,:active){background:#cb402cde}
@@ -158,7 +166,14 @@ body:has(#home:not([hidden]),#levelsPage:not([hidden])) #townArt{display:block}
 #largePhoto{display:block;max-width:88vw;max-height:70dvh;object-fit:contain}
 #photoDialog form{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:15px}
 .touch #touchPanel #touchHigh{border-color:#f0bc70;color:#ffdb9e}
-@media(orientation:portrait) and (max-width:380px){.touch #touchPanel #alerts button{width:39px}}
+@media(orientation:portrait) and (max-width:425px){
+ .touch #alerts{max-width:calc(100vw - var(--wheel) - var(--l) - var(--r) - 10px);gap:5px}
+ .touch #touchPanel #alerts button{flex:1 1 46px;font-size:12px}
+}
+@media(orientation:portrait) and (max-width:360px){
+ .touch #alerts{display:grid;grid-template-columns:repeat(2,1fr);width:calc(42vw + 7px)}
+ .touch #touchPanel #alerts button{width:100%}
+}
 #scoopPanel{position:fixed;right:26px;top:94px;width:62px;height:58px;z-index:4;perspective:230px;box-shadow:0 4px 10px #0005;border-radius:9px}
 #scoopPanel button{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
 #launch{background:linear-gradient(#f54737,#ac160f);color:white;font-size:16px;font-weight:900;border:4px solid #1c2429;box-shadow:inset 0 -5px 0 #660e0e,inset 0 2px 0 #ffaba1}
@@ -176,6 +191,8 @@ body:has(#home:not([hidden]),#levelsPage:not([hidden])) #townArt{display:block}
 <dialog id="settings" aria-labelledby="prefTitle"><h2 id="prefTitle">遊戲設定</h2>
 <label><span>預設第一人稱視角<small>關閉後以第三人稱出勤，途中可切換。</small></span><input role="switch" type="checkbox" id="firstPref" checked></label>
 <label><span>嚴格碰撞判定<small>開啟後，第一次碰撞就會出勤失敗，成績不列入最快紀錄。</small></span><input role="switch" type="checkbox" id="strictPref"></label>
+<label><span>降低方向盤靈敏度<small>方向盤轉動相同幅度時，前輪轉向角度減少 30%。</small></span><input role="switch" type="checkbox" id="steerPref"></label>
+<label><span>限速 80 km/h<small>最高時速限制為 80 公里，油門加速度降低 30%。</small></span><input role="switch" type="checkbox" id="limitPref"></label>
 <form method="dialog"><button>完成</button></form></dialog>
 <main id="levelsPage" hidden><section><header><div><span class="accent">HAICHUAN　 /　119</span><h1>選擇關卡</h1><div id="progress"></div></div><nav><button id="stageSettings">設定</button><button id="toHome">返回主頁</button></nav></header><div id="stages"></div></section></main><div id="home"><section><div class="smallcap">HAICHUAN　/　EMS</div><h1>海川出勤<em>119</em></h1><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><div class="options"><button id="homeSettings">設定</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></div></section><aside>海川市・澄灣區　｜　救護駕駛模擬</aside>
 <dialog id="manual"><h2>出勤操作</h2><p>W / S　加速、煞車與倒車<br>A / D　轉向　　空白鍵　手煞車<br>Q　警示燈　 E　警笛　 H　喇叭　J　高音警笛<br>C　切換視角　 R　回正　 Esc　暫停</p><p>路口按住 J 提醒人車停讓，注意仍有車輛可能拒讓。按 M 展開地圖。紅色代表壅塞，橘色代表車多。點選道路可指定途經路口，也能直接轉進別條街。駛上人行道會減速。抵達現場 15 公尺內即完成任務。</p><form method="dialog"><button>關閉</button></form></dialog></div>
@@ -199,4 +216,4 @@ body:has(#home:not([hidden]),#levelsPage:not([hidden])) #townArt{display:block}
  <div id="pedals"><button id="stop">煞車<small>再按倒車</small></button><button id="gas">油門</button></div>
 </div>
 <div id="notice" hidden></div><section id="screen" class="glass">正在載入海川分隊…</section>
-<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=lamp21";document.body.append(s)})</script></html>
+<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=controls22";document.body.append(s)})</script></html>
