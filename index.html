@@ -273,6 +273,11 @@ body.fire #launch{background:linear-gradient(#138ed8,#075590);box-shadow:inset 0
  #learn .coachBar button{padding:2px 8px}
  #learn h2{margin:3px 0}
 }
+#rearView{position:fixed;left:50%;transform:translateX(-50%);top:max(12px,env(safe-area-inset-top));width:min(34vw,390px,48vh);z-index:3;pointer-events:none;border:3px solid #13232e;box-shadow:0 0 0 1px #ffffffab,0 4px 15px #0008;border-radius:10px;overflow:hidden;background:#101b26}
+#rearVideo{width:100%;aspect-ratio:2.2}
+#rearView span{position:absolute;bottom:3px;left:5px;background:#071420cc;font-weight:bold;color:#ffe79a;border-radius:5px;font-size:12px;padding:1px 6px}
+body:has(#rearView:not([hidden])) :is(#guidance,#notice){visibility:hidden}
+@media(orientation:portrait){#rearView{top:max(142px,calc(132px + env(safe-area-inset-top)));width:min(78vw,380px)}.touch:has(#scoopPanel:not([hidden])) #rearView{left:calc(50% + 26px);width:min(380px,calc(100vw - 98px))}}
 </style><dialog id="photoDialog"><img id="largePhoto" alt="出勤影像"><form method="dialog"><span id="photoTitle"></span><button>關閉</button></form></dialog><div id="townArt" aria-hidden="true"><div><b>石燈老街</b><b>海川名產</b></div></div>
 <dialog class="coach" id="chooseTurn" aria-labelledby="pickTitle">
 <div class="coachBar"><strong>觸控設定</strong><button id="pickBack">返回</button></div>
@@ -294,6 +299,7 @@ body.fire #launch{background:linear-gradient(#138ed8,#075590);box-shadow:inset 0
 <main id="levelsPage" hidden><section><header><div><span class="accent">HAICHUAN　 /　119</span><h1>選擇關卡</h1><div id="progress"></div></div><nav><button id="stageSettings">設定</button><button id="toHome">返回主頁</button></nav></header><div id="stages"></div></section></main><div id="home"><section><div class="smallcap">HAICHUAN　/　EMS</div><h1><span id="serviceTitle">海川出勤</span><em>119</em></h1><div id="services" role="group" aria-label="出勤模式"><button id="emsMode" aria-pressed="true">救護車模式</button><button id="fireMode" aria-pressed="false">消防車模式</button></div><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><div class="options"><button id="homeSettings">設定</button><button id="openLearn">新手教學</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></div></section><aside>海川市・澄灣區　｜　救護駕駛模擬</aside>
 <dialog id="manual"><h2>出勤操作</h2><p>W / S　加速、煞車與倒車<br>A / D　轉向　　空白鍵　手煞車<br>Q　警示燈　 E　警笛　 H　喇叭　J　高音警笛<br>C　切換視角　 R　回正　 Esc　暫停</p><p>路口按住 J 提醒人車停讓，注意仍有車輛可能拒讓。按 M 展開地圖。紅色代表壅塞，橘色代表車多。點選道路可指定途經路口，也能直接轉進別條街。駛上人行道會減速。抵達現場 15 公尺內即完成任務。</p><p id="abilityHelp"></p><form method="dialog"><button>關閉</button></form></dialog></div>
 <img hidden id="localshops" src="localshops.png"><img hidden id="beida" src="beida.png"><img hidden id="heritage" src="heritage.png"><img hidden id="civil" src="civil.png"><img hidden id="street" src="street.png"><img hidden id="fleet" src="fleet.png">
+<div id="rearView" hidden><canvas id="rearVideo" aria-label="倒車後方即時影像"></canvas><span>R　倒車影像</span></div>
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas><div id="shade"></div>
 <div id="brand"><b class="logo">+</b><strong id="brandTitle">海川出勤</strong> <span style="font:italic 900 25px Arial">119</span></div>
 <div id="clock" class="glass"></div><div id="guidance" class="glass" hidden></div>
@@ -317,6 +323,7 @@ body.fire #launch{background:linear-gradient(#138ed8,#075590);box-shadow:inset 0
  <div id="pedals"><button id="stop">煞車<small>再按倒車</small></button><button id="gas">油門</button></div>
 </div>
 <div id="notice" hidden></div><section id="screen" class="glass">正在載入海川分隊…</section>
-<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=junction29";document.body.append(s)})</script></html>
+<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=clear35";document.body.append(s)})</script></html>
+
 
 
