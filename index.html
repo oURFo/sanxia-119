@@ -278,6 +278,21 @@ body.fire #launch{background:linear-gradient(#138ed8,#075590);box-shadow:inset 0
 #rearView span{position:absolute;bottom:3px;left:5px;background:#071420cc;font-weight:bold;color:#ffe79a;border-radius:5px;font-size:12px;padding:1px 6px}
 body:has(#rearView:not([hidden])) :is(#guidance,#notice){visibility:hidden}
 @media(orientation:portrait){#rearView{top:max(142px,calc(132px + env(safe-area-inset-top)));width:min(78vw,380px)}.touch:has(#scoopPanel:not([hidden])) #rearView{left:calc(50% + 26px);width:min(380px,calc(100vw - 98px))}}
+body.japan #townArt>div{background-image:url(harbor.png)}
+body.japan #townArt b{display:none}
+#home #regions{display:flex;gap:5px;width:clamp(220px,23vw,330px);margin:0 0 9px}
+#home #regions button{flex:1;color:#dde8f1;white-space:nowrap;min-height:38px;text-align:center;margin:0;padding:7px 2px;letter-spacing:0;font-size:15px;background:#081824cf;border:1px solid #8293a4;border-radius:10px}
+#home #regions button[aria-pressed=true]{color:#b9fff2;border-color:#7ce6ce;background:#143d42ed}
+#home{align-items:safe center}
+@media(orientation:portrait){#home #regions{width:100%}}
+@media(max-height:480px) and (orientation:landscape){
+ #home{padding-block:7px}#home .smallcap{display:none}
+ #home aside{display:none}
+ #home h1{font-size:clamp(28px,10dvh,42px);margin:5px 0}
+ #home button,#home #play{min-height:34px;margin:5px 0;padding:6px 12px}
+ #home h1 em{display:inline;font-size:1em;margin-left:12px}
+ #home #regions{margin:0 0 4px}#home #regions button{min-height:30px;padding:4px}
+}
 </style><dialog id="photoDialog"><img id="largePhoto" alt="出勤影像"><form method="dialog"><span id="photoTitle"></span><button>關閉</button></form></dialog><div id="townArt" aria-hidden="true"><div><b>石燈老街</b><b>海川名產</b></div></div>
 <dialog class="coach" id="chooseTurn" aria-labelledby="pickTitle">
 <div class="coachBar"><strong>觸控設定</strong><button id="pickBack">返回</button></div>
@@ -296,9 +311,9 @@ body:has(#rearView:not([hidden])) :is(#guidance,#notice){visibility:hidden}
 <label><span>降低方向盤靈敏度<small>滿舵所需角度從 45° 增至 60°，最大轉向角度不變。</small></span><input role="switch" type="checkbox" id="steerPref"></label>
 <label><span>限速 80 km/h<small>最高時速限制為 80 公里，油門加速度降低 30%。</small></span><input role="switch" type="checkbox" id="limitPref"></label>
 <form method="dialog"><button>完成</button></form></dialog>
-<main id="levelsPage" hidden><section><header><div><span class="accent">HAICHUAN　 /　119</span><h1>選擇關卡</h1><div id="progress"></div></div><nav><button id="stageSettings">設定</button><button id="toHome">返回主頁</button></nav></header><div id="stages"></div></section></main><div id="home"><section><div class="smallcap">HAICHUAN　/　EMS</div><h1><span id="serviceTitle">海川出勤</span><em>119</em></h1><div id="services" role="group" aria-label="出勤模式"><button id="emsMode" aria-pressed="true">救護車模式</button><button id="fireMode" aria-pressed="false">消防車模式</button></div><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><div class="options"><button id="homeSettings">設定</button><button id="openLearn">新手教學</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></div></section><aside>海川市・澄灣區　｜　救護駕駛模擬</aside>
+<main id="levelsPage" hidden><section><header><div><span class="accent">HAICHUAN　 /　119</span><h1>選擇關卡</h1><div id="progress"></div></div><nav><button id="stageSettings">設定</button><button id="toHome">返回主頁</button></nav></header><div id="stages"></div></section></main><div id="home"><section><div class="smallcap">HAICHUAN　/　EMS</div><h1><span id="serviceTitle">海川出勤</span><em>119</em></h1><div id="regions" role="group" aria-label="出勤地圖"><button id="region-tw">台灣 · 海川</button><button id="region-jp">日本 · 汐凪</button></div><div id="services" role="group" aria-label="出勤模式"><button id="emsMode" aria-pressed="true">救護車模式</button><button id="fireMode" aria-pressed="false">消防車模式</button></div><button id="play" disabled>載入中…</button><button id="infinite" disabled>無限模式</button><div class="options"><button id="homeSettings">設定</button><button id="openLearn">新手教學</button><button id="controls" onclick="document.getElementById('manual').showModal()">操作說明</button></div></section><aside>海川市・澄灣區　｜　救護駕駛模擬</aside>
 <dialog id="manual"><h2>出勤操作</h2><p>W / S　加速、煞車與倒車<br>A / D　轉向　　空白鍵　手煞車<br>Q　警示燈　 E　警笛　 H　喇叭　J　高音警笛<br>C　切換視角　 R　回正　 Esc　暫停</p><p>路口按住 J 提醒人車停讓，注意仍有車輛可能拒讓。按 M 展開地圖。紅色代表壅塞，橘色代表車多。點選道路可指定途經路口，也能直接轉進別條街。駛上人行道會減速。抵達現場 15 公尺內即完成任務。</p><p id="abilityHelp"></p><form method="dialog"><button>關閉</button></form></dialog></div>
-<img hidden id="localshops" src="localshops.png"><img hidden id="beida" src="beida.png"><img hidden id="heritage" src="heritage.png"><img hidden id="civil" src="civil.png"><img hidden id="street" src="street.png"><img hidden id="fleet" src="fleet.png">
+<img hidden id="portwalls" src="portwalls.png"><img hidden id="localshops" src="localshops.png"><img hidden id="beida" src="beida.png"><img hidden id="heritage" src="heritage.png"><img hidden id="civil" src="civil.png"><img hidden id="street" src="street.png"><img hidden id="fleet" src="fleet.png">
 <div id="rearView" hidden><canvas id="rearVideo" aria-label="倒車後方即時影像"></canvas><span>R　倒車影像</span></div>
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas><div id="shade"></div>
 <div id="brand"><b class="logo">+</b><strong id="brandTitle">海川出勤</strong> <span style="font:italic 900 25px Arial">119</span></div>
@@ -322,8 +337,8 @@ body:has(#rearView:not([hidden])) :is(#guidance,#notice){visibility:hidden}
  <div id="alerts"><button id="touchLights" aria-pressed="false">警燈</button><button id="touchSiren" aria-pressed="false">警笛</button><button id="touchHigh" aria-label="按住高音警笛">高音</button><button id="touchHorn">喇叭</button></div>
  <div id="pedals"><button id="stop">煞車<small>再按倒車</small></button><button id="gas">油門</button></div>
 </div>
-<div id="notice" hidden></div><section id="screen" class="glass">正在載入海川分隊…</section>
-<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=align37";document.body.append(s)})</script></html>
+<div id="notice" hidden></div><section id="screen" class="glass">正在載入消防分隊…</section>
+<script>window.addEventListener('error',function(e){if(/WebGL|context/i.test(e.message))document.getElementById('screen').textContent='此瀏覽器無法啟動 WebGL 2。請開啟硬體加速後再重新載入。'})</script><script>window.addEventListener('load',()=>{const s=document.createElement('script');s.src="game.js?v=port38";document.body.append(s)})</script></html>
 
 
 
