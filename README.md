@@ -2,6 +2,18 @@
 
 [開始遊戲](https://ourfo.github.io/sanxia-119/)
 
+## 台灣聯合救援
+
+[進入台灣聯合救援](https://ourfo.github.io/sanxia-119/#taiwan)
+
+10 關任務涵蓋城市、山區、海面和離島。玩家逐段駕駛救護車、救護船或直升機，在消防據點接駁。無限模式可自行規劃派遣路線。首次進入需下載約 47 MB 路網，沿途分區載入圖資。
+
+本次修正部分高架、匝道及隧道的高差，補齊山區地形並調整直升機吊掛鏡頭。部分路口仍可能出現車流僵持。遊戲地形與路況為模擬，請勿用於實際導航。
+
+路網與衍生圖資 © [OpenStreetMap 貢獻者](https://www.openstreetmap.org/copyright)，依 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。[Geofabrik 台灣資料](https://download.geofabrik.de/asia/taiwan.html) · [下載遊戲路網](tw-network.gz) · [分區圖資](atlas) · [Mapzen / Skadi 高程來源](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+
+## 城市出勤
+
 在首頁選擇救護車或消防車，兩種模式各有專屬派遣與獨立的最快紀錄。從消防分隊接案出發，到達現場後即可查看出勤紀錄。支援 10 關與無限模式。
 
 請使用支援 WebGL 2 的手機或電腦瀏覽器。
